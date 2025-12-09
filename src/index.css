@@ -1,0 +1,239 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Roboto, Arial, Helvetica, sans-serif;
+}
+
+/* Layout principal */
+.layout {
+  display: grid;
+  grid-template-areas:
+    "header header"
+    "content lateral"
+    "footer footer";
+  grid-template-columns: 3fr 1fr;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+  background: #f4f6f8;
+  width: 100vw; 
+}
+
+/* Cabecera */
+.header {
+  grid-area: header;
+  background: linear-gradient(135deg, #0973de, #6c5c9b);
+  color: #fff;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  width: 100%; 
+}
+
+.header h1 {
+  font-size: 2.2rem;
+  letter-spacing: 1px;
+}
+
+/* Contenido principal */
+.content {
+  grid-area: content;
+  padding: 1.5rem;
+}
+
+.content h2 {
+  margin-bottom: 1.2rem;
+  color: #2c3e50;
+  font-weight: 600;
+}
+
+/* Lateral formulario */
+.lateral {
+  grid-area: lateral;
+  background: #fff;
+  padding: 1.5rem;
+  border-left: 2px solid #eee;
+  box-shadow: -2px 0 6px rgba(0,0,0,0.05);
+}
+
+/* Pie de página */
+.footer {
+  grid-area: footer;
+  background: #2c3e50;
+  color: #fff;
+  text-align: center;
+  padding: 0.8rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  width: 100%; 
+}
+
+/* Tarjetas de notas */
+.nota-item {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.nota-item:hover {
+  box-shadow: 0px 6px 12px rgba(0,0,0,0.12);
+  transform: translateY(-2px);
+}
+
+.nota-item h3 {
+  margin-bottom: 0.6rem;
+  color: #2c3e50;
+  font-size: 1.2rem;
+}
+
+.nota-item p {
+  margin-bottom: 0.8rem;
+  color: #555;
+  line-height: 1.4;
+}
+
+/* Formularios */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+input[type="text"],
+textarea {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: border 0.3s;
+}
+
+input[type="text"]:focus,
+textarea:focus {
+  outline: none;
+  border: 1px solid #3498db;
+  box-shadow: 0 0 4px rgba(52, 152, 219, 0.4);
+}
+
+textarea {
+  resize: none;
+  height: 90px;
+}
+
+/* Botones */
+input[type="submit"],
+button {
+  background: #3498db;
+  color: #fff;
+  border: none;
+  padding: 0.7rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: background 0.3s, transform 0.1s;
+}
+
+input[type="submit"]:hover,
+button:hover {
+  background: #2980b9;
+  transform: scale(1.03);
+}
+
+/* Botones extra */
+button {
+  margin-right: 0.6rem;
+}
+
+button:last-child {
+  background: #e74c3c;
+}
+
+button:last-child:hover {
+  background: #c0392b;
+}
+
+/* Formulario de edición */
+.edit_form {
+  margin-top: 1rem;
+  padding: 1.2rem;
+  background: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+/* ---------- responcivo ---------- */
+
+/* Tablets pantallas medianas */
+@media (max-width: 992px) {
+  .layout {
+    grid-template-areas:
+      "header"
+      "content"
+      "lateral"
+      "footer";
+    grid-template-columns: 1fr;
+  }
+
+  .header h1 {
+    font-size: 1.8rem;
+  }
+
+  .content h2 {
+    font-size: 1.3rem;
+  }
+
+  .nota-item h3 {
+    font-size: 1.1rem;
+  }
+}
+
+/* para Móviles pantallas pequeñas */
+@media (max-width: 600px) {
+  .layout {
+    grid-template-areas:
+      "header"
+      "lateral"
+      "content"
+      "footer";
+    grid-template-columns: 1fr;
+  }
+
+  .header {
+    padding: 1rem;
+  }
+
+  .header h1 {
+    font-size: 1.5rem;
+  }
+
+  .content,
+  .lateral {
+    padding: 1rem;
+  }
+
+  .nota-item {
+    padding: 0.8rem;
+  }
+
+  .nota-item h3 {
+    font-size: 1rem;
+  }
+
+  input[type="text"],
+  textarea {
+    font-size: 0.9rem;
+    padding: 0.6rem;
+  }
+
+  input[type="submit"],
+  button {
+    font-size: 0.9rem;
+    padding: 0.6rem;
+  }
+}
